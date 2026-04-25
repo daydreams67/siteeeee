@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Учет практики — ГТ (ф) ФГБОУ ВО ДонГУ</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f0f4f2;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #1e5128;
+            color: white;
+            padding: 25px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-logo {
+            width: 120px; 
+            height: 120px;
+            object-fit: contain;
+            border-radius: 50%; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border: 4px solid #fff;
+            background-color: white;
+        }
+
+        header h1 { margin: 0; font-size: 22px; text-transform: uppercase; }
+        header p { margin: 5px 0 0; font-size: 16px; color: #a5d6a7; }
+
+        nav {
+            background: #4e944f;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 3px solid #1e5128;
+        }
+
+        .tab-button {
+            background: none;
+            border: none;
+            color: white;
+            padding: 15px 20px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .tab-button:hover { background: #83bd75; }
+        .tab-button.active { background: #ffffff; color: #1e5128; }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            flex: 1;
+        }
+
+        .tab-content { display: none; animation: fadeIn 0.4s ease; }
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 { color: #1e5128; border-bottom: 2px solid #83bd75; padding-bottom: 10px; margin-top: 0; }
+        
+        .welcome-box {
+            background: #e8f5e9;
+            border-left: 5px solid #4e944f;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        / Оформление фото с подписью /
+        .photo-container {
+            margin: 0 0 25px 0;
+            text-align: center;
+        }
+
+        .main-photo {
+            width: 100%;
+            max-height: 450px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 5px solid #e8f5e9;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .photo-caption {
+            margin-top: 10px;
+            font-style: italic;
+            color: #4e944f;
+            font-weight: bold;
+        }
+
+        .table-container { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 14px; }
+        th, td { border: 1px solid #c8e6c9; padding: 12px; text-align: center; }
+        th { background: #f1f8e9; color: #1e5128; font-weight: bold; }
+        tr:nth-child(even) { background-color: #f9fbf9; }
+        
+        .contact-card {
+            background: #f1f8e9;
+            border: 1px solid #c8e6c9;
+            padding: 20px;
+            border-radius: 5px;
+            line-height: 1.8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #191a19;
+            color: #bdc3c7;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="logo.png" alt="Логотип ГТ ДонГУ" class="header-logo">
+    <div>
+        <h1>ГТ (ф) ФГБОУ ВО «ДонГУ»</h1>
+        <p>Отдел производственной практики</p>
+    </div>
+</header>
+
+<nav>
+    <button class="tab-button active" onclick="openTab(event, 'main')">Главная</button>
+    <button class="tab-button" onclick="openTab(event, 'practice-types')">Виды практики</button>
+    <button class="tab-button" onclick="openTab(event, 'reporting')">Отчетность</button>
+    <button class="tab-button" onclick="openTab(event, 'schedule')">График</button>
+    <button class="tab-button" onclick="openTab(event, 'curators')">Руководители</button>
+</nav>
+
+<div class="container">
+    
+    <div id="main" class="tab-content active">
+        <figure class="photo-container">
+            <img src="practice.jpg" alt="Студент на практике" class="main-photo">
+            <figcaption class="photo-caption">Студент на практике</figcaption>
+        </figure>
+
+        <h2>О техникуме</h2>
+        <div class="welcome-box">
+            <strong>ГОРЛОВСКИЙ ТЕХНИКУМ (ФИЛИАЛ) ФЕДЕРАЛЬНОГО ГОСУДАРСТВЕННОГО БЮДЖЕТНОГО ОБРАЗОВАТЕЛЬНОГО УЧРЕЖДЕНИЯ ВЫСШЕГО ОБРАЗОВАНИЯ «ДОНЕЦКИЙ ГОСУДАРСТВЕННЫЙ УНИВЕРСИТЕТ»</strong>
+        </div>
+        <p>Горловский техникум (филиал) ФГБОУ ВО «ДонГУ» — это современное образовательное пространство, обеспечивающее качественную подготовку квалифицированных кадров. Мы гордимся своей историей и стремимся к инновациям, обеспечивая студентам все условия для профессионального роста и успешной практики.</p>
+    </div>
+
+    <div id="practice-types" class="tab-content">
+        <h2>Распределение часов</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr><th>Код ПМ</th><th>Учебная</th><th>Производственная</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>ПМ.01</td><td>72 ч.</td><td>108 ч.</td></tr>
+                    <tr><td>ПМ.02</td><td>36 ч.</td><td>72 ч.</td></tr>
+                    <tr><td>ПМ.05</td><td>36 ч.</td><td>36 ч.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="reporting" class="tab-content">
+        <h2>Отчетность</h2>
+        <ul>
+            <li>Дневник практики (с печатями)</li>
+            <li>Аттестационный лист</li>
+            <li>Характеристика</li>
+            <li>Итоговый отчет</li>
+        </ul>
+    </div>
+
+    <div id="schedule" class="tab-content">
+        <h2>График</h2>
+        <div class="contact-card">
+            Сдача документов производится в течение 3-х рабочих дней после завершения периода практики.
+        </div>
+    </div>
+
+    <div id="curators" class="tab-content">
+        <h2>Руководители</h2>
+        <div class="contact-card">
+            <strong>Зав. практикой:</strong> Кузнецов Алексей Юрьевич<br>
+            <strong>Телефон:</strong> +7 949 338 3910<br>
+            <strong>ВКонтакте:</strong> https://vk.com/club205397822
+        </div>
+    </div>
+</div>
+
+<footer>
+    &copy; 1877 - 2026 ГТ (ф) ФГБОУ ВО «ДонГУ»
+</footer>
+
+<script>
+    function openTab(evt, tabName) {
+        var i, tabcontent, tablinks;
+        tabcontent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabcontent.length; i++) {
+            tabcontent[i].style.display = "none";
+            tabcontent[i].classList.remove("active");
+        }
+        tablinks = document.getElementsByClassName("tab-button");
+        for (i = 0; i < tablinks.length; i++) {
+            tablinks[i].classList.remove("active");
+        }
+        document.getElementById(tabName).style.display = "block";
+        evt.currentTarget.classList.add("active");
+    }
+</script>
+
+</body>
+</html>
